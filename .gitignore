@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+
+# Data & Models (too large for git)
+data/raw/*
+data/processed/*
+models/*
+outputs/*
+*.bin
+*.safetensors
+
+# Secrets
+*.key
+wandb/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
