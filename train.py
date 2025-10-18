@@ -4,6 +4,8 @@ import sys
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+from pyfiglet import Figlet
+
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -39,6 +41,13 @@ from src.training import FineTuner, create_colab_config, create_mac_config
 # Load environment variables
 load_dotenv()
 
+
+# Print the ASCII art banner when service starts
+def print_startup_banner() -> None:
+    figlet = Figlet(font="small")
+    print(figlet.renderText("under.radar"))
+
+
 def main():
     # Load config from .env
     dataset_name = os.getenv("DATASET_NAME", "domain")
@@ -72,6 +81,7 @@ def main():
         config = create_mac_config()
         print("Detected Mac - using float16")
     
+    print_startup_banner()
     print(f"\nTraining Configuration:")
     print(f"  Dataset: {dataset_name}")
     print(f"  Model: {model_name} ({model_id})")
