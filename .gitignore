@@ -9,14 +9,19 @@ venv/
 # Data & Models (too large for git)
 data/raw/*
 data/processed/*
+data/rag/
 models/*
 outputs/*
 *.bin
 *.safetensors
 
 # Secrets
+.env
 *.key
 wandb/
+
+# Personal prompt docs
+_prompts/
 
 # IDE
 .vscode/

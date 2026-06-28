@@ -6,7 +6,7 @@ from pathlib import Path
 from datasets import Dataset, DatasetDict
 from transformers import AutoTokenizer
 
-from parser import TrainingExample
+from .parser import TrainingExample
 
 class DatasetBuilder:
     

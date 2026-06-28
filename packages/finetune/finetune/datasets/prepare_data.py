@@ -4,8 +4,8 @@ from pathlib import Path
 from typing import Optional, List
 import json
 
-from parser import TemplateParser, TrainingExample
-from builder import DatasetBuilder
+from .parser import TemplateParser, TrainingExample
+from .builder import DatasetBuilder
 
 def prepare_dataset(
     data_folder: Path,

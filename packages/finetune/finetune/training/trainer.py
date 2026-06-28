@@ -10,6 +10,20 @@ from peft import LoraConfig, get_peft_model
 from .model_loader import load_model_and_tokenizer
 from .callbacks import CleanProgressCallback, JSONMetricsCallback
 
+# LoRA fine-tuning pipeline using a fluent builder pattern.
+# Wraps HuggingFace Trainer with LoRA (PEFT) adapters for Phi-3-mini.
+# Auto-detects device: CUDA gets 4-bit quantization + paged_adamw_8bit,
+# MPS/CPU gets float16 + adamw_torch.
+#
+# Usage:
+#   FineTuner()
+#       .load_model(model_id, use_4bit)
+#       .load_dataset(dataset_path)
+#       .add_lora(r, lora_alpha)
+#       .configure_training(output_dir, num_epochs, ...)
+#       .build()
+#       .train()
+#       .save()
 class FineTuner:
     
     def __init__(self):

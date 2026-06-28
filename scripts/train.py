@@ -6,8 +6,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from pyfiglet import Figlet
 
-
-sys.path.insert(0, str(Path(__file__).parent))
+load_dotenv()
 
 # Configure tqdm defaults globally before importing libraries that use tqdm
 try:
@@ -36,16 +35,17 @@ except Exception:
 
 import torch
 
-from src.training import FineTuner, create_colab_config, create_mac_config
+from finetune.training import FineTuner, create_colab_config, create_mac_config
 
-# Load environment variables
-load_dotenv()
+
 
 
 # Print the ASCII art banner when service starts
 def print_startup_banner() -> None:
     figlet = Figlet(font="small")
     print(figlet.renderText("under.radar"))
+    print("Training".capitalize())
+
 
 
 def main():

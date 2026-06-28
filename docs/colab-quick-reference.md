@@ -22,17 +22,18 @@ git push
 
 ## 🔍 What to Expect
 
-| Metric | Mac M1 | Colab T4 |
-|--------|---------|----------|
-| **First run** | 20s | 5-10 min |
-| **Why?** | Cached | Downloads model |
-| **Memory** | 8GB | 16GB VRAM |
+| Metric           | Mac M1  | Colab T4        |
+| ---------------- | ------- | --------------- |
+| **First run**    | 20s     | 5-10 min        |
+| **Why?**         | Cached  | Downloads model |
+| **Memory**       | 8GB     | 16GB VRAM       |
 | **Quantization** | float16 | 4-bit available |
-| **Final loss** | ~1.59 | ~1.59 (same!) |
+| **Final loss**   | ~1.59   | ~1.59 (same!)   |
 
 ## 📊 Success Indicators
 
 **Cell 2: GPU Check**
+
 ```
 ✅ CUDA available: True
 ✅ GPU: Tesla T4
@@ -40,6 +41,7 @@ git push
 ```
 
 **Cell 6: Training**
+
 ```
 ✅ trainable params: 3,145,728 || all params: 3,824,225,280
 ✅ trainable%: 0.0823
@@ -112,6 +114,7 @@ uv run python scripts/evaluate.py  # Coming next!
 ## 🎯 Next Steps
 
 After successful Colab training:
+
 1. ✅ Download model
 2. ✅ Test locally
 3. ✅ Compare Mac vs Colab results

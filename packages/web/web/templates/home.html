@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>under.radar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FAFAF8;
+            --bg-card: #FFFFFF;
+            --text: #1a1a1a;
+            --text-secondary: #6b6b6b;
+            --text-tertiary: #999999;
+            --accent: #2A6F5A;
+            --accent-light: #E8F2EE;
+            --negative: #C43D3D;
+            --negative-light: #FCEAEA;
+            --divider: #E5E5E0;
+            --divider-light: #F0F0EC;
+            --radius: 2px;
+            --font-display: 'Special Elite', cursive;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* -- Header -- */
+        .header {
+            padding: 2.5rem 2rem 2rem;
+            border-bottom: 1px solid var(--divider);
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .header-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            color: var(--text);
+        }
+
+        .header-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            margin-top: 0.25rem;
+            font-weight: 300;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        /* -- Main -- */
+        .main {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 4rem;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+        }
+
+        /* -- View Toggle -- */
+        .view-toggle {
+            display: flex;
+            gap: 0;
+            border: 1px solid var(--divider);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .view-toggle button {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: var(--bg-card);
+            color: var(--text-tertiary);
+            border: none;
+            padding: 0.4rem 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .view-toggle button + button {
+            border-left: 1px solid var(--divider);
+        }
+
+        .view-toggle button.active {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        /* -- Stock Grid (Card View) -- */
+        .stock-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+            gap: 1px;
+            background: var(--divider);
+            border: 1px solid var(--divider);
+        }
+
+        .view-cards { display: none; }
+        .view-list { display: none; }
+        .view-list.active { display: block; }
+        .view-cards.active { display: grid; }
+
+        .stock-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* -- Card Header -- */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .ticker-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .ticker {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 0.03em;
+        }
+
+        .company-name {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .sector-tag {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            border: 1px solid var(--divider);
+            padding: 0.2rem 0.5rem;
+            border-radius: var(--radius);
+        }
+
+        /* -- Price Row -- */
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--divider-light);
+        }
+
+        .price {
+            font-size: 1.75rem;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+
+        .change {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .change.negative { color: var(--negative); }
+
+        .rsi-badge {
+            margin-left: auto;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--negative);
+            background: var(--negative-light);
+            padding: 0.25rem 0.6rem;
+            border-radius: var(--radius);
+        }
+
+        /* -- Chart (Card View) -- */
+        .chart-container {
+            height: 64px;
+            padding: 0.5rem 0;
+        }
+
+        .chart-container svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-line {
+            fill: none;
+            stroke: var(--negative);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .chart-area {
+            fill: var(--negative-light);
+            opacity: 0.4;
+        }
+
+        /* -- Description -- */
+        .description {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        /* -- Justifications -- */
+        .justifications {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .justification {
+            font-size: 0.8rem;
+            color: var(--text);
+            padding-left: 0.85rem;
+            position: relative;
+            font-weight: 300;
+        }
+
+        .justification::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.55em;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* -- Card Actions -- */
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--divider-light);
+        }
+
+        .btn-buy {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-buy:hover { opacity: 0.85; }
+
+        .link-yahoo {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            transition: color 0.2s ease;
+        }
+
+        .link-yahoo:hover { color: var(--text); }
+
+        .link-yahoo::after {
+            content: ' \2197';
+        }
+
+        /* ============================
+           Table / List View
+           ============================ */
+        .stock-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid var(--divider);
+        }
+
+        .stock-table thead th {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--divider);
+            background: var(--bg);
+        }
+
+        .stock-table tbody tr.row-main {
+            cursor: pointer;
+            transition: background 0.12s ease;
+        }
+
+        .stock-table tbody tr.row-main:hover {
+            background: var(--divider-light);
+        }
+
+        .stock-table tbody tr.row-main td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--divider-light);
+            font-size: 0.85rem;
+            vertical-align: middle;
+            background: var(--bg-card);
+        }
+
+        .stock-table .col-ticker {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .stock-table .col-company {
+            font-weight: 300;
+            color: var(--text-secondary);
+        }
+
+        .stock-table .col-price {
+            font-weight: 300;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .stock-table .col-change {
+            font-weight: 500;
+            color: var(--negative);
+            white-space: nowrap;
+        }
+
+        .stock-table .col-rsi span {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            color: var(--negative);
+            background: var(--negative-light);
+            padding: 0.2rem 0.5rem;
+            border-radius: var(--radius);
+        }
+
+        .stock-table .col-chart {
+            width: 120px;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .minichart {
+            display: block;
+        }
+
+        .minichart--sparkline { stroke: var(--negative); fill: none; stroke-width: 1.5; }
+        .minichart--cursor { stroke: var(--text-tertiary); }
+        .minichart--spot { fill: var(--negative); }
+
+        .stock-table .col-sector {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+        }
+
+        .stock-table .col-expand {
+            width: 2rem;
+            text-align: center;
+            color: var(--text-tertiary);
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+
+        .row-main.expanded .col-expand {
+            transform: rotate(180deg);
+        }
+
+        /* -- Expanded Detail Row -- */
+        .row-detail {
+            display: none;
+        }
+
+        .row-detail.open {
+            display: table-row;
+        }
+
+        .row-detail td {
+            padding: 0;
+            border-bottom: 1px solid var(--divider);
+            background: var(--bg-card);
+        }
+
+        .detail-inner {
+            padding: 1.5rem 1rem 1.5rem 1rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
+
+        .detail-chart {
+            height: 120px;
+        }
+
+        .detail-chart svg {
+            display: block;
+        }
+
+        .detail-chart .minichart--sparkline { stroke-width: 2; }
+
+        .detail-body {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .detail-body .description {
+            font-size: 0.8rem;
+        }
+
+        .detail-body .justifications {
+            gap: 0.3rem;
+        }
+
+        .detail-body .justification {
+            font-size: 0.75rem;
+        }
+
+        .detail-body .card-actions {
+            padding-top: 0.75rem;
+            margin-top: 0;
+        }
+
+        /* -- Footer -- */
+        .footer {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--divider);
+            font-size: 0.7rem;
+            color: var(--text-tertiary);
+            letter-spacing: 0.04em;
+        }
+
+        /* -- Responsive -- */
+        @media (max-width: 560px) {
+            .stock-grid { grid-template-columns: 1fr; }
+            .header { padding: 1.5rem 1.25rem 1.25rem; }
+            .main { padding: 1.5rem 1.25rem 3rem; }
+            .stock-card { padding: 1.5rem 1.25rem; }
+            .header-title { font-size: 1.5rem; }
+            .price { font-size: 1.4rem; }
+
+            .stock-table { font-size: 0.8rem; }
+            .stock-table .col-sector,
+            .stock-table .col-company { display: none; }
+            .stock-table thead th:nth-child(2),
+            .stock-table thead th:nth-child(7) { display: none; }
+
+            .detail-inner {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1 class="header-title">under.radar</h1>
+        <p class="header-subtitle">Oversold stock discovery</p>
+    </header>
+
+    <main class="main">
+        <div class="toolbar">
+            <p class="section-label">Signals / Demo</p>
+            <div class="view-toggle">
+                <button data-view="cards">Cards</button>
+                <button class="active" data-view="list">List</button>
+            </div>
+        </div>
+
+        <!-- ======================== CARD VIEW ======================== -->
+        <div class="stock-grid view-cards">
+            {% for stock in stocks %}
+            <article class="stock-card">
+                <div class="card-header">
+                    <div class="ticker-group">
+                        <span class="ticker">{{ stock.ticker }}</span>
+                        <span class="company-name">{{ stock.name }}</span>
+                    </div>
+                    <span class="sector-tag">{{ stock.sector }}</span>
+                </div>
+
+                <div class="price-row">
+                    <span class="price">${{ "%.2f"|format(stock.price) }}</span>
+                    <span class="change negative">{{ "%.1f"|format(stock.change_pct) }}%</span>
+                    <span class="rsi-badge">RSI {{ stock.rsi }}</span>
+                </div>
+
+                <div class="chart-container">
+                    {% set data = stock.chart_data %}
+                    {% set max_val = data|max %}
+                    {% set min_val = data|min %}
+                    {% set range_val = max_val - min_val if max_val != min_val else 1 %}
+                    <svg viewBox="0 0 200 50" preserveAspectRatio="none">
+                        <path class="chart-area" d="
+                            M 0,{{ 50 - ((data[0] - min_val) / range_val * 44 + 3) }}
+                            {% for val in data %}
+                            L {{ (loop.index0 / (data|length - 1)) * 200 }},{{ 50 - ((val - min_val) / range_val * 44 + 3) }}
+                            {% endfor %}
+                            L 200,50 L 0,50 Z
+                        "/>
+                        <path class="chart-line" d="
+                            M 0,{{ 50 - ((data[0] - min_val) / range_val * 44 + 3) }}
+                            {% for val in data %}
+                            L {{ (loop.index0 / (data|length - 1)) * 200 }},{{ 50 - ((val - min_val) / range_val * 44 + 3) }}
+                            {% endfor %}
+                        "/>
+                    </svg>
+                </div>
+
+                <p class="description">{{ stock.description }}</p>
+
+                <div class="justifications">
+                    {% for j in stock.justifications %}
+                    <p class="justification">{{ j }}</p>
+                    {% endfor %}
+                </div>
+
+                <div class="card-actions">
+                    <button class="btn-buy" onclick="alert('Buy flow coming soon')">Buy</button>
+                    <a class="link-yahoo" href="{{ stock.yahoo_url }}" target="_blank" rel="noopener">Yahoo Finance</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <!-- ======================== LIST VIEW ======================== -->
+        <div class="view-list active">
+            <table class="stock-table">
+                <thead>
+                    <tr>
+                        <th>Ticker</th>
+                        <th>Company</th>
+                        <th>Price</th>
+                        <th>Change</th>
+                        <th>RSI</th>
+                        <th>Chart</th>
+                        <th>Sector</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stock in stocks %}
+                    <tr class="row-main" data-index="{{ loop.index0 }}">
+                        <td class="col-ticker">{{ stock.ticker }}</td>
+                        <td class="col-company">{{ stock.name }}</td>
+                        <td class="col-price">${{ "%.2f"|format(stock.price) }}</td>
+                        <td class="col-change">{{ "%.1f"|format(stock.change_pct) }}%</td>
+                        <td class="col-rsi"><span>{{ stock.rsi }}</span></td>
+                        <td class="col-chart">
+                            <svg class="minichart" data-values="{{ stock.chart_data|join(',') }}"
+                                 width="120" height="32" stroke-width="1.5"></svg>
+                        </td>
+                        <td class="col-sector">{{ stock.sector }}</td>
+                        <td class="col-expand">&#9662;</td>
+                    </tr>
+                    <tr class="row-detail" data-index="{{ loop.index0 }}">
+                        <td colspan="8">
+                            <div class="detail-inner">
+                                <div class="detail-chart">
+                                    <svg class="minichart minichart-lg" data-values="{{ stock.chart_data|join(',') }}"
+                                         width="280" height="120" stroke-width="2"></svg>
+                                </div>
+                                <div class="detail-body">
+                                    <p class="description">{{ stock.description }}</p>
+                                    <div class="justifications">
+                                        {% for j in stock.justifications %}
+                                        <p class="justification">{{ j }}</p>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="card-actions">
+                                        <button class="btn-buy" onclick="alert('Buy flow coming soon')">Buy</button>
+                                        <a class="link-yahoo" href="{{ stock.yahoo_url }}" target="_blank" rel="noopener">Yahoo Finance</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="footer">
+        under.radar v0.1.0 / demo data / not financial advice
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@aspect-build/aspect-sparkline@1.0.0/dist/sparkline.min.js" onerror="console.warn('Sparkline CDN unavailable, using fallback')"></script>
+    <script>
+        // View toggle
+        const toggleBtns = document.querySelectorAll('.view-toggle button');
+        const cardView = document.querySelector('.view-cards');
+        const listView = document.querySelector('.view-list');
+
+        toggleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                toggleBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const view = btn.dataset.view;
+                if (view === 'cards') {
+                    cardView.classList.add('active');
+                    listView.classList.remove('active');
+                } else {
+                    cardView.classList.remove('active');
+                    listView.classList.add('active');
+                    initSparklines();
+                }
+            });
+        });
+
+        // Row expand/collapse
+        document.querySelectorAll('.row-main').forEach(row => {
+            row.addEventListener('click', () => {
+                const idx = row.dataset.index;
+                const detail = document.querySelector('.row-detail[data-index="' + idx + '"]');
+                const isOpen = detail.classList.contains('open');
+
+                // Close all
+                document.querySelectorAll('.row-detail').forEach(d => d.classList.remove('open'));
+                document.querySelectorAll('.row-main').forEach(r => r.classList.remove('expanded'));
+
+                if (!isOpen) {
+                    detail.classList.add('open');
+                    row.classList.add('expanded');
+                    // Init sparkline in the expanded detail
+                    detail.querySelectorAll('.minichart-lg').forEach(renderSparkline);
+                }
+            });
+        });
+
+        // Sparkline rendering
+        function renderSparkline(svg) {
+            if (svg.dataset.rendered) return;
+            const values = svg.dataset.values.split(',').map(Number);
+            const w = +svg.getAttribute('width');
+            const h = +svg.getAttribute('height');
+            const sw = +svg.getAttribute('stroke-width') || 1.5;
+            const pad = 2;
+
+            const min = Math.min(...values);
+            const max = Math.max(...values);
+            const range = max - min || 1;
+
+            const points = values.map((v, i) => {
+                const x = (i / (values.length - 1)) * w;
+                const y = h - pad - ((v - min) / range) * (h - pad * 2);
+                return x + ',' + y;
+            });
+
+            // Area fill
+            const area = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            const areaPoints = '0,' + h + ' ' + points.join(' ') + ' ' + w + ',' + h;
+            area.setAttribute('points', areaPoints);
+            area.setAttribute('fill', 'var(--negative-light)');
+            area.setAttribute('opacity', '0.4');
+            svg.appendChild(area);
+
+            // Line
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+            line.setAttribute('points', points.join(' '));
+            line.setAttribute('fill', 'none');
+            line.setAttribute('stroke', 'var(--negative)');
+            line.setAttribute('stroke-width', sw);
+            line.setAttribute('stroke-linecap', 'round');
+            line.setAttribute('stroke-linejoin', 'round');
+            svg.appendChild(line);
+
+            // End dot
+            const lastPoint = points[points.length - 1].split(',');
+            const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            dot.setAttribute('cx', lastPoint[0]);
+            dot.setAttribute('cy', lastPoint[1]);
+            dot.setAttribute('r', sw);
+            dot.setAttribute('fill', 'var(--negative)');
+            svg.appendChild(dot);
+
+            svg.dataset.rendered = 'true';
+        }
+
+        function initSparklines() {
+            document.querySelectorAll('.stock-table .minichart:not(.minichart-lg)').forEach(renderSparkline);
+        }
+
+        // Init sparklines on load since list view is default
+        initSparklines();
+    </script>
+
+</body>
+</html>

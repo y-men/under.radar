@@ -16,6 +16,7 @@ This guide walks you through training your Phi-3 model with LoRA on Google Colab
 ## Why Train on Colab?
 
 **Advantages:**
+
 - Free T4 GPU (16GB VRAM)
 - No local resource usage
 - Can train while your Mac does other work
@@ -23,6 +24,7 @@ This guide walks you through training your Phi-3 model with LoRA on Google Colab
 - Validate pipeline portability
 
 **When Colab Shines:**
+
 - Larger models (>7B parameters)
 - More training data (>1000 examples)
 - Longer training runs (>1 hour)
@@ -60,6 +62,7 @@ git push origin main
 ```
 
 **Critical files to include:**
+
 - `data/raw/oversold_stocks_examples.txt`
 - `src/training/` (all training code)
 - `src/datasets/` (data preparation)
@@ -126,6 +129,7 @@ Execute cells sequentially:
 ### GPU Check (Cell 2)
 
 You should see:
+
 ```
 CUDA available: True
 GPU: Tesla T4
@@ -133,6 +137,7 @@ VRAM: 15.36 GB
 ```
 
 If you see `CUDA available: False`:
+
 - Go to Runtime → Change runtime type
 - Ensure GPU is selected
 - Restart the runtime
@@ -166,15 +171,15 @@ Training complete!
 
 ### Mac M1 vs Colab T4
 
-| Metric | Mac M1 (MPS) | Colab T4 (GPU) |
-|--------|--------------|----------------|
-| **First run** | ~20 seconds | ~5-10 minutes* |
-| **Subsequent** | ~20 seconds | ~2-3 minutes* |
-| **Memory** | 8GB unified | 16GB VRAM |
-| **Quantization** | float16 | 4-bit |
-| **Model loaded** | ~7.5GB | ~2GB (4-bit) |
-| **Final loss** | 1.59 | 1.59 |
-| **Quality** | Identical | Identical |
+| Metric           | Mac M1 (MPS) | Colab T4 (GPU) |
+| ---------------- | ------------ | -------------- |
+| **First run**    | ~20 seconds  | ~5-10 minutes* |
+| **Subsequent**   | ~20 seconds  | ~2-3 minutes*  |
+| **Memory**       | 8GB unified  | 16GB VRAM      |
+| **Quantization** | float16      | 4-bit          |
+| **Model loaded** | ~7.5GB       | ~2GB (4-bit)   |
+| **Final loss**   | 1.59         | 1.59           |
+| **Quality**      | Identical    | Identical      |
 
 *First run is slower due to model download (~7GB from HuggingFace)
 
@@ -183,6 +188,7 @@ Training complete!
 The paradox explained:
 
 **Mac M1 advantages:**
+
 - Model already cached locally
 - No download overhead
 - Unified memory architecture
@@ -190,12 +196,14 @@ The paradox explained:
 - Optimized for small datasets
 
 **Colab overhead:**
+
 - Downloads model from HuggingFace (~7GB)
 - Cold VM startup
 - Network latency
 - Library installation
 
 **Colab advantages:**
+
 - More VRAM (16GB vs 8GB)
 - Better for larger models
 - 4-bit quantization support
@@ -209,16 +217,19 @@ The paradox explained:
 ```
 torch_dtype is deprecated!
 ```
+
 → Minor API change, doesn't affect training
 
 ```
 flash-attention package not found
 ```
+
 → Optional optimization, not required
 
 ```
 pin_memory not supported on MPS
 ```
+
 → Expected, MPS doesn't support this feature
 
 ### Real Errors & Solutions
@@ -228,6 +239,7 @@ pin_memory not supported on MPS
 **Problem:** No GPU detected
 
 **Solution:**
+
 1. Runtime → Change runtime type
 2. Hardware accelerator → GPU
 3. GPU type → T4
@@ -238,6 +250,7 @@ pin_memory not supported on MPS
 **Problem:** Code not found after cloning
 
 **Solutions:**
+
 1. Check GitHub username in clone command
 2. Verify repository is public
 3. Check files exist in GitHub repo
@@ -249,6 +262,7 @@ pin_memory not supported on MPS
 
 **Solution:**
 Edit configuration in training code:
+
 ```python
 config['batch_size'] = 1  # Reduce from 2
 config['gradient_accumulation_steps'] = 8  # Increase
@@ -259,6 +273,7 @@ config['gradient_accumulation_steps'] = 8  # Increase
 **Problem:** HuggingFace download issues
 
 **Solution:**
+
 - Wait a few minutes and retry
 - Colab's network can be flaky
 - Just re-run the cell
@@ -268,6 +283,7 @@ config['gradient_accumulation_steps'] = 8  # Increase
 **Problem:** Browser tab idle too long
 
 **Solutions:**
+
 - Keep tab active
 - Use browser extension to prevent sleep
 - Upgrade to Colab Pro ($10/month)
@@ -282,6 +298,7 @@ After training completes, Cell 7 will:
 3. File: `trained_model.zip` (~8MB)
 
 On your Mac:
+
 ```bash
 cd ~/GitHub/financial-ai-assistant
 
@@ -310,6 +327,7 @@ Train twice with different quantization:
 ```
 
 **Compare:**
+
 - Memory usage
 - Training speed
 - Final loss
@@ -329,6 +347,7 @@ Train twice with different quantization:
 ```
 
 **Track:**
+
 - Training time
 - Adapter file size
 - Final performance
@@ -340,6 +359,7 @@ batch_sizes = [1, 2, 4, 8]
 ```
 
 **Measure:**
+
 - Training time per epoch
 - Memory usage
 - Training stability
@@ -363,12 +383,14 @@ batch_sizes = [1, 2, 4, 8]
 ## Colab Limitations
 
 **Free Tier:**
+
 - ~12 hours GPU per day
 - Sessions timeout after idle
 - Can be interrupted during peak times
 - Lower priority than paid users
 
 **Colab Pro ($10/month):**
+
 - Longer sessions (24+ hours)
 - Faster GPUs (T4, A100)
 - Higher priority
@@ -379,12 +401,17 @@ batch_sizes = [1, 2, 4, 8]
 After successful Colab training:
 
 1. **Download model** (already done!)
+
 2. **Test locally:**
+   
    ```bash
    uv run python scripts/evaluate.py
    ```
+
 3. **Compare performance** - Mac vs Colab training
+
 4. **Proceed to Module 5** - Evaluation & Inference
+
 5. **Scale up data** - Add more training examples
 
 ## Tips for Success
@@ -414,6 +441,7 @@ If you run into issues:
 ## Success Metrics
 
 You'll know it worked when:
+
 - ✅ Training completes without errors
 - ✅ Loss decreases from ~2.5 to ~1.6
 - ✅ Model zip downloads successfully (~8MB)
@@ -425,6 +453,7 @@ You'll know it worked when:
 Congratulations! You've successfully trained your model on Google Colab. This validates that your pipeline is portable and can run anywhere - a critical step toward production deployment.
 
 **What you've learned:**
+
 - Cloud-based training workflows
 - GPU vs CPU/MPS differences
 - 4-bit quantization in practice

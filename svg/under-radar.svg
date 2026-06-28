@@ -1,0 +1,50 @@
+<svg width="500" height="500" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .teal { fill: #2A7E95; }
+      .white { fill: #FFFFFF; }
+    </style>
+  </defs>
+
+  <path class="teal" d="M80,250 
+                       h340 
+                       c30,0 30,30 30,50 
+                       v80 
+                       c0,60 -60,100 -100,100 
+                       H150 
+                       c-40,0 -100,-40 -100,-100 
+                       v-80 
+                       c0,-20 0,-50 30,-50 Z" />
+
+  <path class="teal" d="M120,250 
+                       v-130 
+                       c0,-20 -15,-15 -15,-40 
+                       s10,-30 25,-30 
+                       25,5 25,30 
+                       -15,20 -15,40 
+                       v130 Z" />
+
+  <path class="teal" d="M370,250 
+                       v-130 
+                       c0,-20 -15,-15 -15,-40 
+                       s10,-30 25,-30 
+                       25,5 25,30 
+                       -15,20 -15,40 
+                       v130 Z" />
+
+  <g fill="none" stroke="#2A7E95" stroke-width="12" stroke-linecap="round">
+    <path d="M210,220 a60,60 0 0 1 80,0" />
+    <path d="M190,190 a90,90 0 0 1 120,0" />
+    <path d="M170,160 a120,120 0 0 1 160,0" />
+    <circle cx="250" cy="240" r="4" fill="#2A7E95" stroke="none" />
+  </g>
+
+  <g class="white">
+    <circle cx="250" cy="350" r="10" />
+    <rect x="245" y="360" width="10" height="40" />
+    <path d="M225,410 h50 l-10,-15 h-30 Z" />
+    
+    <path d="M250,310 a40,40 0 1 0 1,0 m-1,15 a25,25 0 1 0 1,0" 
+          fill="none" stroke="white" stroke-width="8" stroke-dasharray="80 20" />
+  </g>
+</svg>
